@@ -1,0 +1,18 @@
+# Core data and ML
+numpy
+pandas
+scikit-learn
+scipy
+
+# Dataset and retrieval
+datasets
+sentence-transformers
+faiss-cpu
+
+# Configuration and visualization
+PyYAML
+matplotlib
+seaborn
+
+# Testing
+pytest
