@@ -1,0 +1,42 @@
+project:
+  name: "CIFER-RAG"
+  method: "CIFER"
+  random_seed: 42
+
+dataset:
+  name: "hotpotqa"
+  initial_subset_size: 300
+  split:
+    train: 0.70
+    validation: 0.15
+    test: 0.15
+  split_group: "original_question_or_source"
+
+retrieval:
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  normalize_embeddings: true
+  index_type: "faiss.IndexFlatIP"
+  top_k: 10
+
+factors:
+  document_length:
+    values: ["short", "long"]
+  evidence_position:
+    values: ["early", "late"]
+  keyword_overlap:
+    values: ["low", "high"]
+  repeated_entities:
+    values: ["low", "high"]
+
+evaluation:
+  metrics: ["recall@10", "mrr@10", "ndcg@10"]
+  foil_win_rate:
+    tie_policy: "report_separately"
+
+paths:
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  splits: "data/splits"
+  counterfactuals: "data/counterfactual"
+  metrics: "results/metrics"
+  graphs: "results/graphs"
