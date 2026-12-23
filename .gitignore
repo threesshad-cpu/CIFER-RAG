@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets and local configuration
+.env
+.env.*
+
+# Large data and model artifacts
+data/raw/*
+data/processed/*
+data/positive/*
+data/negative/*
+data/counterfactual/*
+data/splits/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/positive/.gitkeep
+!data/negative/.gitkeep
+!data/counterfactual/.gitkeep
+!data/splits/.gitkeep
+*.faiss
+*.index
+*.npy
+*.npz
+*.pt
+*.pth
+*.bin
+checkpoints/
+
+# Generated experiment outputs
+results/metrics/*
+results/graphs/*
+!results/metrics/.gitkeep
+!results/graphs/.gitkeep
